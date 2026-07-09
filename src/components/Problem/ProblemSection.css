@@ -1,0 +1,65 @@
+.problem-section {
+  background-color: var(--bg-secondary);
+  position: relative;
+}
+
+.problem-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .problem-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .problem-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .problem-card-wrapper.span-col:nth-child(4) {
+    grid-column: 1 / 3; /* Spans 2 columns */
+  }
+}
+
+.problem-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: var(--white);
+}
+
+.problem-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-top: var(--space-sm);
+}
+
+.problem-description {
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  font-size: var(--text-base);
+}
+
+/* Add a subtle red warning accent to the cards on hover */
+.problem-card:hover .icon-container {
+  background: var(--red-50);
+  color: var(--red-500);
+}

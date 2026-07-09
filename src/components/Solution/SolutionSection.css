@@ -1,0 +1,155 @@
+.solution-section {
+  background-color: var(--navy-950);
+  color: var(--white);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 240px;
+  }
+  
+  .bento-card-wrapper.large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  
+  .bento-card-wrapper.small {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+.bento-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: 0; /* Override default card padding to handle full-bleed visuals */
+}
+
+.bento-content {
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  z-index: 2;
+  flex: 1;
+}
+
+.bento-icon {
+  margin-bottom: var(--space-sm);
+}
+
+.bento-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--white);
+}
+
+.bento-description {
+  font-size: var(--text-sm);
+  color: var(--text-on-dark-muted);
+  line-height: var(--leading-relaxed);
+}
+
+.bento-card-wrapper.large .bento-title {
+  font-size: var(--text-2xl);
+}
+
+.bento-card-wrapper.large .bento-description {
+  font-size: var(--text-base);
+  max-width: 80%;
+}
+
+/* Custom Visuals for Large Bento Cards */
+.bento-visual {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 50%;
+  z-index: 1;
+  background-size: cover;
+  background-position: center;
+  mask-image: linear-gradient(to top, black, transparent);
+  -webkit-mask-image: linear-gradient(to top, black, transparent);
+}
+
+.map-visual-simple {
+  background-image: 
+    radial-gradient(circle at center, rgba(37, 99, 235, 0.2) 0%, transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+.bento-map-route {
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: var(--blue-500);
+  transform: rotate(-15deg);
+  box-shadow: 0 0 10px var(--blue-500);
+}
+
+.bento-truck-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.corridor-visual {
+  background: linear-gradient(45deg, rgba(16, 185, 129, 0.05), rgba(245, 158, 11, 0.05));
+}
+
+.corridor-path {
+  position: absolute;
+  top: 40%;
+  left: 10%;
+  width: 80%;
+  height: 40px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px dashed rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-full);
+  transform: rotate(5deg);
+}
+
+.corridor-truck {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.corridor-truck.valid {
+  background: var(--emerald-400);
+  box-shadow: 0 0 8px var(--emerald-400);
+}
+
+.corridor-truck.invalid {
+  background: var(--amber-500);
+  box-shadow: 0 0 8px var(--amber-500);
+  animation: float 2s ease-in-out infinite;
+}

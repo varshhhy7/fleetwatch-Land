@@ -1,0 +1,62 @@
+.usecases-section {
+  background-color: var(--bg-primary);
+}
+
+.usecases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .usecases-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .usecases-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .usecase-card-wrapper.span-col:nth-child(4) {
+    grid-column: 1 / 3; /* Spans 2 columns */
+  }
+}
+
+.usecase-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  border: 1px solid var(--border-light);
+}
+
+.usecase-card:hover {
+  border-color: var(--emerald-300);
+}
+
+/* Subtle emerald styling for use cases */
+.usecase-card .icon-container {
+  background: var(--emerald-50);
+  color: var(--emerald-600);
+}
+
+.usecase-card:hover .icon-container {
+  background: var(--emerald-100);
+}
+
+.usecase-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-top: var(--space-sm);
+}
+
+.usecase-description {
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  font-size: var(--text-base);
+}

@@ -1,0 +1,420 @@
+.hero-visual-wrapper {
+  position: relative;
+  left: 59%;
+  width: min(88vw, 1500px);
+  max-width: 1500px;
+  height: 700px;
+  margin-top: -18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.truck-image-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.truck-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 66%;
+  filter: saturate(0.92) contrast(1.06) brightness(0.72);
+}
+
+.truck-image-container::before,
+.truck-image-container::after,
+.truck-image-fade-top,
+.truck-image-fade-bottom {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.truck-image-container::before {
+  inset-block: 0;
+  background:
+    radial-gradient(circle at 51% 24%, rgba(24, 155, 176, 0.26), transparent 35%),
+    linear-gradient(90deg, rgba(2, 8, 22, 0.12), transparent 20%, transparent 80%, rgba(2, 8, 22, 0.18));
+  z-index: 2;
+}
+
+.truck-image-container::after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  background: linear-gradient(180deg, transparent 0%, rgba(2, 8, 22, 0.08) 28%, rgba(2, 8, 22, 0.55) 80%, #020816 100%);
+  z-index: 3;
+}
+
+.truck-image-fade-top {
+  top: 0;
+  height: 48%;
+  z-index: 4;
+  background: linear-gradient(180deg, #063548 0%, rgba(6, 53, 72, 0.76) 22%, rgba(5, 33, 52, 0.24) 58%, transparent 100%);
+}
+
+.truck-image-fade-bottom {
+  bottom: 0;
+  height: 22%;
+  z-index: 5;
+  background: linear-gradient(180deg, transparent 0%, rgba(2, 8, 22, 0.82) 72%, #020816 100%);
+}
+
+.glass-card {
+  position: absolute;
+  z-index: 8;
+  color: var(--white);
+  background: linear-gradient(145deg, rgba(82, 175, 211, 0.18), rgba(255, 255, 255, 0.052));
+  border: 1px solid rgba(218, 242, 255, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+
+.left-status-card {
+  top: 130px;
+  left: clamp(34px, 7vw, 104px);
+  width: 206px;
+  padding: 18px 19px 17px;
+}
+
+.card-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-bottom: 17px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.17);
+  color: rgba(244, 250, 255, 0.92);
+  font-size: 0.76rem;
+  font-weight: var(--weight-bold);
+}
+
+.card-mark {
+  width: 23px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: var(--blue-500);
+}
+
+.status-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 16px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.74rem;
+  font-weight: var(--weight-medium);
+}
+
+.status-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.status-item svg {
+  flex: 0 0 auto;
+}
+
+.status-item.completed {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.status-item.completed svg {
+  color: rgba(239, 249, 255, 0.95);
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+.status-item.active {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.status-item.active svg {
+  color: var(--blue-300);
+  fill: rgba(96, 165, 250, 0.38);
+}
+
+.status-item.pending svg {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.center-pill {
+  top: 285px;
+  left: max(48%, calc(50% + 40px));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #09213b;
+  font-size: 0.72rem;
+  font-weight: var(--weight-extrabold);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.26);
+}
+
+.center-pill svg {
+  color: var(--blue-500);
+  fill: rgba(37, 99, 235, 0.12);
+}
+
+.info-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 156px;
+  padding: 11px 13px;
+}
+
+.info-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  background: rgba(37, 99, 235, 0.88);
+  color: var(--white);
+}
+
+.info-card div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  color: rgba(218, 237, 255, 0.58);
+  font-size: 0.62rem;
+  font-weight: var(--weight-semibold);
+}
+
+.info-card strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.72rem;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+
+.micro-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.68rem;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+
+.micro-card svg {
+  color: var(--blue-300);
+}
+
+.live-tracking-card {
+  top: 180px;
+  left: clamp(260px, 28vw, 410px);
+}
+
+.gps-card {
+  top: 218px;
+  right: clamp(70px, 18vw, 260px);
+}
+
+.driver-card {
+  top: 362px;
+  left: clamp(150px, 18vw, 270px);
+}
+
+.corridor-card {
+  top: 382px;
+  right: clamp(135px, 18vw, 280px);
+}
+
+.geofence-card {
+  top: 460px;
+  left: clamp(46%, 51vw, 780px);
+}
+
+.mini-location-card {
+  right: max(58px, calc(50% - 500px));
+  top: 328px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.68rem;
+  font-weight: var(--weight-bold);
+}
+
+.mini-location-card svg {
+  color: var(--blue-300);
+}
+
+.yard-card {
+  top: 510px;
+  right: clamp(120px, 17vw, 270px);
+}
+
+.eta-card {
+  top: 250px;
+  left: clamp(44px, 9vw, 122px);
+}
+
+@media (max-width: 980px) {
+  .hero-visual-wrapper {
+    height: 610px;
+  }
+
+  .truck-image {
+    object-position: 48% 66%;
+  }
+
+  .left-status-card {
+    left: 34px;
+    top: 132px;
+    width: 202px;
+  }
+
+  .center-pill {
+    left: auto;
+    right: 24px;
+    top: 196px;
+  }
+
+  .live-tracking-card {
+    top: 178px;
+    left: 260px;
+  }
+
+  .gps-card,
+  .driver-card,
+  .geofence-card,
+  .yard-card {
+    display: none;
+  }
+
+  .corridor-card {
+    right: 24px;
+    top: 344px;
+  }
+
+  .mini-location-card {
+    right: 24px;
+    top: 285px;
+  }
+
+  .eta-card {
+    left: 34px;
+    top: 292px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-visual-wrapper {
+    width: 100vw;
+    height: 500px;
+  }
+
+  .truck-image {
+    object-position: 42% 68%;
+  }
+
+  .left-status-card {
+    top: 116px;
+    left: 22px;
+    width: 178px;
+    padding: 16px;
+  }
+
+  .status-item {
+    font-size: 0.66rem;
+  }
+
+  .center-pill {
+    top: 154px;
+    right: 18px;
+    padding: 10px 13px;
+    font-size: 0.68rem;
+  }
+
+  .live-tracking-card,
+  .corridor-card,
+  .eta-card {
+    display: none;
+  }
+
+  .mini-location-card {
+    top: 252px;
+    right: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-visual-wrapper {
+    height: 430px;
+  }
+
+  .truck-image {
+    object-position: 39% 70%;
+  }
+
+  .left-status-card {
+    top: 98px;
+    left: 16px;
+    width: 162px;
+  }
+
+  .card-header {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .status-timeline {
+    gap: 7px;
+  }
+
+  .status-item:nth-child(2),
+  .status-item:nth-child(5) {
+    display: none;
+  }
+
+  .center-pill {
+    top: 132px;
+  }
+
+  .mini-location-card {
+    display: none;
+  }
+}
