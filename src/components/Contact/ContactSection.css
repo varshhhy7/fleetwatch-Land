@@ -1,41 +1,40 @@
-.contact-section {
-  background-color: var(--bg-secondary);
-  border-top: 1px solid var(--border-light);
-}
-
-.contact-layout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.contact-info.centered {
-  margin-top: var(--space-xl);
-  padding: var(--space-2xl);
-  background: var(--white);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
-  text-align: center;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.contact-info p {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-sm);
-  font-size: var(--text-sm);
-}
-
-.contact-link {
-  color: var(--blue-600);
-  font-weight: var(--weight-bold);
-  font-size: var(--text-lg);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-
+.contact-section { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 92px; overflow: hidden; color: white; background: #020916; }
+.contact-section::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 12% 52%, rgba(23, 92, 190, .22), transparent 30%), radial-gradient(circle at 87% 55%, rgba(17, 155, 143, .1), transparent 24%); }
+.contact-layout { position: relative; display: grid; grid-template-columns: minmax(0, .88fr) minmax(460px, 1.12fr); align-items: center; gap: clamp(48px, 8vw, 124px); max-width: 1180px; margin: 0 auto; }
+.contact-intro { max-width: 500px; }
+.contact-eyebrow { display: inline-block; margin-bottom: 22px; color: #6eafff; font-size: .76rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.contact-intro h2 { margin-bottom: 22px; color: #f5f9ff; font-size: clamp(2.55rem, 4.2vw, 4.3rem); line-height: 1.02; letter-spacing: -.05em; }
+.contact-intro h2 span { color: #347fe7; }
+.contact-intro > p { max-width: 430px; color: rgba(216, 231, 249, .65); font-size: 1rem; line-height: 1.72; }
+.contact-promises { display: grid; gap: 18px; margin-top: 38px; }
+.contact-promises > div { display: flex; align-items: flex-start; gap: 13px; }
+.contact-promises svg { flex: 0 0 auto; margin-top: 2px; color: #5ba4ff; }
+.contact-promises strong, .contact-promises small { display: block; }
+.contact-promises strong { color: rgba(244, 249, 255, .9); font-size: .83rem; }
+.contact-promises small { margin-top: 4px; color: rgba(204, 225, 247, .5); font-size: .72rem; }
+.contact-form-card { padding: clamp(24px, 4vw, 40px); border: 1px solid rgba(174, 214, 255, .18); border-radius: 18px; background: linear-gradient(145deg, rgba(29, 64, 105, .55), rgba(6, 22, 44, .84)); box-shadow: 0 28px 70px rgba(0,0,0,.3); backdrop-filter: blur(20px); }
+.demo-form { display: flex; flex-direction: column; gap: 18px; }
+.form-heading { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+.form-heading span { color: #6eafff; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.form-heading strong { color: #f8fbff; font-size: 1.5rem; letter-spacing: -.03em; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.demo-form label { display: flex; flex-direction: column; gap: 8px; }
+.demo-form label > span { color: rgba(230, 241, 255, .72); font-size: .72rem; font-weight: 700; }
+.demo-form input, .demo-form textarea, .demo-form select { width: 100%; border: 1px solid rgba(174, 214, 255, .17); border-radius: 9px; outline: 0; color: #f3f8ff; background: rgba(1, 12, 28, .55); font-size: .83rem; transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast); }
+.demo-form input, .demo-form select { height: 47px; padding: 0 14px; }
+.demo-form textarea { min-height: 105px; padding: 13px 14px; resize: vertical; }
+.demo-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #8eb4dc 50%), linear-gradient(135deg, #8eb4dc 50%, transparent 50%); background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.demo-form input::placeholder, .demo-form textarea::placeholder { color: rgba(193, 215, 240, .35); }
+.demo-form input:focus, .demo-form textarea:focus, .demo-form select:focus { border-color: #4b99f8; background: rgba(4, 26, 54, .75); box-shadow: 0 0 0 3px rgba(49, 131, 242, .13); }
+.demo-form option { color: #10233b; }
+.form-submit { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; border-radius: 9px; color: white; background: linear-gradient(135deg, #328aff, #1358c9); font-weight: 800; transition: transform var(--transition-base), box-shadow var(--transition-base); }
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 15px 26px rgba(31, 113, 235, .24); }
+.form-submit svg { padding: 3px; width: 26px; height: 26px; border-radius: 6px; background: rgba(255,255,255,.14); }
+.form-note { color: rgba(197, 218, 240, .4); font-size: .65rem; text-align: center; }
+.form-success { min-height: 390px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.success-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 20px; border-radius: 50%; color: #64e2b1; background: rgba(47, 206, 146, .12); }
+.form-success h3 { max-width: 350px; margin-bottom: 10px; color: #f7fbff; font-size: 1.45rem; }
+.form-success p { max-width: 330px; color: rgba(213, 231, 248, .6); font-size: .88rem; line-height: 1.6; }
+.form-reset { margin-top: 24px; color: #75b4ff; font-size: .75rem; font-weight: 700; }
+@media (max-width: 900px) { .contact-section { min-height: auto; padding: 92px 0 72px; } .contact-layout { grid-template-columns: 1fr; gap: 48px; } .contact-intro { max-width: 650px; } .contact-intro h2 { max-width: 600px; } }
+@media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } .contact-form-card { padding: 22px 18px; } .contact-intro h2 { font-size: 2.6rem; } }

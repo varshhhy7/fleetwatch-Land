@@ -157,9 +157,14 @@ body {
   font-family: var(--font-family);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
-  color: var(--text-primary);
-  background-color: var(--bg-primary);
+  color: var(--white);
+  background-color: #020916;
   overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  background: #020916;
 }
 
 img, svg {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -19,7 +19,7 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      const offset = 80;
+      const offset = 24;
       const elementPosition = el.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.scrollY - offset;
 
@@ -31,17 +31,15 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: 'Platform', id: 'platform' },
-    { name: 'How It Works', id: 'how-it-works' },
-    { name: 'Use Cases', id: 'use-cases' },
-    { name: 'Contact', id: 'contact' },
+    { name: 'Home', id: 'home' },
+    { name: 'Contact', id: 'demo' },
   ];
 
   return (
     <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
         {/* Logo */}
-        <a href="#" className="logo" onClick={(e) => { e.preventDefault(); window.scrollTo(0, 0); }}>
+        <a href="#home" className="logo" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
           <img src="/eazemycargo_logo_transparent.svg" alt="EazyMYcargo" className="logo-img" />
         </a>
 
@@ -65,23 +63,18 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Navix Style Buttons */}
         <div className="navbar-actions">
           <div className="nav-buttons-desktop">
-            <a href="#" className="nav-link sign-in-link" onClick={e => e.preventDefault()}>Sign in</a>
-            <button className="navix-btn" onClick={e => e.preventDefault()}>
+            <button className="navix-btn" onClick={() => scrollTo('demo')}>
               Book a demo
               <span className="navix-btn-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <ArrowUpRight size={17} />
               </span>
             </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
+            <button
             className="mobile-menu-btn"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
@@ -109,11 +102,11 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <button 
+              <button
               className="btn btn-primary mobile-cta"
               onClick={() => scrollTo('demo')}
             >
-              Book a Demo
+              Book a demo
             </button>
           </li>
         </ul>
